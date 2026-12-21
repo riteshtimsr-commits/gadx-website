@@ -1,0 +1,10 @@
+document.addEventListener('DOMContentLoaded',function(){
+var slug=(location.pathname.split('/').pop()||'index.html').replace('.html',''),d=PAGES[slug];
+var E=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+if(!d){document.body.innerHTML='<p style="padding:40px;font:16px system-ui">Page not found. <a href="index.html">Home</a></p>';return}
+document.title=d.title+' | GADX';
+var cards=d.cards.map(function(c){var p=c.split('|'),t=p[0],x=p.slice(1).join('|');return slug==='topics'?'<a class="box" href="'+x+'.html" style="text-decoration:none"><h3>'+E(t)+'</h3><p style="color:var(--teal-d);font-weight:700">Explore →</p></a>':'<div class="box"><h3>'+E(t)+'</h3><p>'+E(x)+'</p></div>'}).join('');
+var h='<div class="banner"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / '+E(d.sect)+'</div><h1>'+E(d.title)+(d.soon?' <span class=soon>Coming soon</span>':'')+'</h1><p>'+E(d.intro)+'</p></div></div><section><div class="wrap"><div class="g3">'+cards+'</div>'+(d.soon?'<p class="note" style="margin-top:22px"><span class="soon" style="margin:0">Coming soon</span> This area is being built. Content and services will appear here at launch.</p>':'')+'</div></section>';
+if(d.school)h+='<section class="sand"><div class="wrap"><h2>Related certifications</h2><div class="cgrid">'+CATALOGUE.filter(function(c){return c.school===d.school}).map(function(c){return'<div class="cc" onclick="openCert(\''+c.code+'\')"><div class="top"><span class="code">'+c.code+'</span><span class="pill '+c.level+'">'+c.level+'</span></div><h4>'+c.name+'</h4><div class="sc">'+exp(c)+'</div></div>'}).join('')+'</div></div></section>';
+h+='<section class="sand" style="padding:60px 0"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><div><h3 style="margin:0">Ready to begin?</h3><p class="note" style="margin:4px 0 0">Browse certifications or find the right path for you.</p></div><div><a class="btn" href="certifications.html">Explore certifications</a> <a class="btn ghost" href="career-navigator.html">Find your path</a></div></div></section>';
+document.body.innerHTML=h;mount('');});
