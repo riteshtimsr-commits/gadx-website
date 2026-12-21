@@ -1,5 +1,5 @@
 const SCHOOLS=[...new Set(CATALOGUE.map(r=>r.school))];
-const LOGO=`<img src="logo-mark.png" alt="GADX">`;
+const LOGO=`<img src="logo-full.png" alt="GADX Global Association for Digital Transformation &amp; Excellence">`;
 const avail=c=>c.level==="Foundation"||c.level==="Professional";
 function header(active){
 const top=["Certifications","Learning","Membership","Business","About"];
@@ -9,14 +9,14 @@ const items=NAV.filter(g=>top.includes(g[0])).map(g=>{
  return `<li><a href="${g[0]==="Certifications"?"certifications.html":g[0]==="Membership"?"membership.html":g[0]==="Business"?"business.html":g[0]==="About"?"mission.html":"topics.html"}" class="${active===g[0]?'on':''}">${g[0]==="Business"?"Business solutions":g[0]}</a><div class="drop" style="min-width:${g[1].length>2?720:g[1].length>1?520:280}px"><div style="display:grid;grid-template-columns:repeat(${g[1].length},1fr);gap:26px">${cols}</div></div></li>`}).join("");
 const all=NAV.map(g=>`<div><h5>${g[0]}</h5>${g[1].map(c=>c[1].map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")).join("")}</div>`).join("");
 return `<div class="util"><div class="wrap"><div>Independent professional certification for digital transformation &amp; excellence</div><div><a href="store.html">Store</a><a href="verify.html">Check a certification</a><a href="account-login.html">Log in</a><a href="account-register.html">Register</a></div></div></div>
-<header class="main"><div class="wrap nav"><a class="logo" href="index.html">${LOGO}<span>GADX<small>GLOBAL ASSOCIATION</small></span></a>
+<header class="main"><div class="wrap nav"><a class="logo" href="index.html">${LOGO}</a>
 <ul class="menu">${items}</ul><div class="right"><a class="login" href="search.html" aria-label="Search">🔍 Search</a><button class="btn ghost" style="padding:9px 18px" onclick="document.getElementById('mega').classList.toggle('on')">☰ All menus</button><a class="btn" href="certifications.html">Get certified</a></div><button class="burger" aria-label="Menu" onclick="document.getElementById('mega').classList.toggle('on')">☰</button></div>
 <div id="mega"><div class="wrap"><div class="megagrid">${all}</div></div></div></header>`}
 function footer(){
 const g=n=>NAV.find(x=>x[0]===n)[1];
 const col=(t,links)=>`<div><h5>${t}</h5>${links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div>`;
 const flat=n=>g(n).flatMap(c=>c[1]);
-return `<footer><div class="wrap"><div class="fcols"><div><a class="logo" href="index.html">${LOGO}<span>GADX</span></a><p style="margin-top:14px;font-size:14px">Global Association for Digital Transformation &amp; Excellence. An independent, exam-based certification body.</p><p style="font-size:13px"><a href="social.html">Follow GADX</a></p></div>
+return `<footer><div class="wrap"><div class="fcols"><div><a class="logo" href="index.html">${LOGO}</a><p style="margin-top:14px;font-size:14px">Global Association for Digital Transformation &amp; Excellence. An independent, exam-based certification body.</p><p style="font-size:13px"><a href="social.html">Follow GADX</a></p></div>
 ${col("Certifications",[["Foundation","certifications.html?level=Foundation"],["Professional","certifications.html?level=Professional"],["Compare certifications","certifications.html"],["Maintain & renew","maintain-renew.html"],["Check a certification","verify.html"],["Report exam misconduct","exam-policies.html"]])}
 ${col("Learning",[["Online courses","online-courses.html"],["Free online courses","free-online-courses.html"],["Webinars","webinars.html"],["Body of Knowledge","dtxbok.html"],["Events","events.html"],["Store","store.html"]])}
 ${col("Membership & community",[["Become a member","membership.html"],["Local chapters","chapters.html"],["Membership FAQs","membership-faq.html"],["Online community","community.html"],["Volunteering","volunteer.html"],["Training partners","partners.html"]])}
