@@ -1,5 +1,5 @@
 const SCHOOLS=[...new Set(CATALOGUE.map(r=>r.school))];
-const LOGO=`<svg viewBox="0 0 40 40"><path d="M4 36V20a16 16 0 0 1 32 0v16z" fill="#00a79d"/><path d="M12 36V21a8 8 0 0 1 16 0v15z" fill="#101f3f"/><circle cx="20" cy="22" r="3.4" fill="#f2b84b"/></svg>`;
+const LOGO=`<img src="logo-mark.png" alt="GADX">`;
 const avail=c=>c.level==="Foundation"||c.level==="Professional";
 function header(active){
 const top=["Certifications","Learning","Membership","Business","About"];
@@ -13,7 +13,9 @@ return `<div class="util"><div class="wrap"><div>Independent professional certif
 <ul class="menu">${items}</ul><div class="right"><a class="login" href="search.html" aria-label="Search">🔍 Search</a><button class="btn ghost" style="padding:9px 18px" onclick="document.getElementById('mega').classList.toggle('on')">☰ All menus</button><a class="btn" href="certifications.html">Get certified</a></div><button class="burger" aria-label="Menu" onclick="document.getElementById('mega').classList.toggle('on')">☰</button></div>
 <div id="mega"><div class="wrap"><div class="megagrid">${all}</div></div></div></header>`}
 function footer(){
+const g=n=>NAV.find(x=>x[0]===n)[1];
 const col=(t,links)=>`<div><h5>${t}</h5>${links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div>`;
+const flat=n=>g(n).flatMap(c=>c[1]);
 return `<footer><div class="wrap"><div class="fcols"><div><a class="logo" href="index.html">${LOGO}<span>GADX</span></a><p style="margin-top:14px;font-size:14px">Global Association for Digital Transformation &amp; Excellence. An independent, exam-based certification body.</p><p style="font-size:13px"><a href="social.html">Follow GADX</a></p></div>
 ${col("Certifications",[["Foundation","certifications.html?level=Foundation"],["Professional","certifications.html?level=Professional"],["Compare certifications","certifications.html"],["Maintain & renew","maintain-renew.html"],["Check a certification","verify.html"],["Report exam misconduct","exam-policies.html"]])}
 ${col("Learning",[["Online courses","online-courses.html"],["Free online courses","free-online-courses.html"],["Webinars","webinars.html"],["Body of Knowledge","dtxbok.html"],["Events","events.html"],["Store","store.html"]])}
