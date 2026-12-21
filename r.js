@@ -1,1 +1,1 @@
-document.write('<link rel=stylesheet href=style.css><meta name=viewport content="width=device-width,initial-scale=1">');['catalogue','nav','pages','site','render'].forEach(function(f){document.write('<script src='+f+'.js><\/script>')});
+document.write('<link rel=stylesheet href=style.css><meta name=viewport content="width=device-width,initial-scale=1">');['catalogue','content','content2','nav','pages','site','render'].forEach(function(f){document.write('<script src='+f+'.js><\/script>')});

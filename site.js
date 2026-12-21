@@ -1,31 +1,38 @@
 const SCHOOLS=[...new Set(CATALOGUE.map(r=>r.school))];
 const LOGO=`<img src="logo-full.png" alt="GADX Global Association for Digital Transformation &amp; Excellence">`;
 const avail=c=>c.level==="Foundation"||c.level==="Professional";
+const TOP=[["Certifications",["Certifications"],"certifications.html"],["Learning",["Learning"],"online-courses.html"],["Resources",["Standards","Insights"],"insights.html"],["Membership",["Membership"],"membership.html"],["Get Involved",["Volunteer"],"volunteer.html"],["Events",["Events"],"events.html"],["GADX for Organizations",["Business"],"business.html"],["About GADX",["About"],"mission.html"]];
 function header(active){
-const top=["Certifications","Learning","Membership","Business","About"];
-const items=NAV.filter(g=>top.includes(g[0])).map(g=>{
- const cols=g[1].map(c=>`<div><div class="h">${c[0]}</div>${c[1].map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div>`).join("");
- const first=g[1][0][1][0][1];
- return `<li><a href="${g[0]==="Certifications"?"certifications.html":g[0]==="Membership"?"membership.html":g[0]==="Business"?"business.html":g[0]==="About"?"mission.html":"topics.html"}" class="${active===g[0]?'on':''}">${g[0]==="Business"?"Business solutions":g[0]}</a><div class="drop" style="min-width:${g[1].length>2?720:g[1].length>1?520:280}px"><div style="display:grid;grid-template-columns:repeat(${g[1].length},1fr);gap:26px">${cols}</div></div></li>`}).join("");
-const all=NAV.map(g=>`<div><h5>${g[0]}</h5>${g[1].map(c=>c[1].map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")).join("")}</div>`).join("");
-return `<div class="util"><div class="wrap"><div>Independent professional certification for digital transformation &amp; excellence</div><div><a href="store.html">Store</a><a href="verify.html">Check a certification</a><a href="account-login.html">Log in</a><a href="account-register.html">Register</a></div></div></div>
-<header class="main"><div class="wrap nav"><a class="logo" href="index.html">${LOGO}</a>
-<ul class="menu">${items}</ul><div class="right"><a class="login" href="search.html" aria-label="Search">🔍 Search</a><button class="btn ghost" style="padding:9px 18px" onclick="document.getElementById('mega').classList.toggle('on')">☰ All menus</button><a class="btn" href="certifications.html">Get certified</a></div><button class="burger" aria-label="Menu" onclick="document.getElementById('mega').classList.toggle('on')">☰</button></div>
-<div id="mega"><div class="wrap"><div class="megagrid">${all}</div></div></div></header>`}
+const items=TOP.map(t=>{
+ const cols=NAV.filter(g=>t[1].includes(g[0])).flatMap(g=>g[1]);
+ const drop=cols.map(c=>`<div><h6>${c[0]}</h6>${c[1].map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div>`).join("");
+ return `<li><a href="${t[2]}" class="${active===t[0]?'on':''}">${t[0]}</a><div class="pdrop"><div class="wrap"><div class="cols">${drop}</div></div></div></li>`}).join("");
+return `<header class="main" id="hdr"><div class="wrap hd1"><a class="logo" href="index.html">${LOGO}</a><div class="acts"><a href="store.html" class="hide-m">Store</a><span class="sep hide-m"></span><a href="verify.html" class="hide-m">Check a certification</a><a href="account-login.html">Log in</a><a class="reg" href="account-register.html">Register</a><button class="burger" aria-label="Menu" onclick="document.getElementById('hdr').classList.toggle('open')">&#9776;</button></div></div>
+<div class="hd2"><div class="wrap"><ul class="pm">${items}</ul><form class="srch" onsubmit="event.preventDefault();location.href='search.html?q='+encodeURIComponent(this.q.value)"><input name="q" placeholder="Search" aria-label="Search"><button type="submit" aria-label="Submit search">&#128269;</button></form></div></div></header>`}
 function footer(){
-const g=n=>NAV.find(x=>x[0]===n)[1];
-const col=(t,links)=>`<div><h5>${t}</h5>${links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div>`;
-const flat=n=>g(n).flatMap(c=>c[1]);
-return `<footer><div class="wrap"><div class="fcols"><div><a class="logo" href="index.html">${LOGO}</a><p style="margin-top:14px;font-size:14px">Global Association for Digital Transformation &amp; Excellence. An independent, exam-based certification body.</p><p style="font-size:13px"><a href="social.html">Follow GADX</a></p></div>
-${col("Certifications",[["Foundation","certifications.html?level=Foundation"],["Professional","certifications.html?level=Professional"],["Compare certifications","certifications.html"],["Maintain & renew","maintain-renew.html"],["Check a certification","verify.html"],["Report exam misconduct","exam-policies.html"]])}
-${col("Learning",[["Online courses","online-courses.html"],["Free online courses","free-online-courses.html"],["Webinars","webinars.html"],["Body of Knowledge","dtxbok.html"],["Events","events.html"],["Store","store.html"]])}
-${col("Membership & community",[["Become a member","membership.html"],["Local chapters","chapters.html"],["Membership FAQs","membership-faq.html"],["Online community","community.html"],["Volunteering","volunteer.html"],["Training partners","partners.html"]])}
-${col("About GADX",[["Our mission & vision","mission.html"],["Our purpose","purpose.html"],["Our leadership","leadership.html"],["The GADX blog","blog.html"],["What is digital transformation?","what-is-digital-transformation.html"],["Press & media","press.html"],["Careers","careers-gadx.html"],["Contact us","contact.html"]])}</div>
-<div class="legal"><div>© <span id="yr"></span> GADX. All rights reserved. <a href="accessibility.html" style="display:inline;margin-left:12px">Accessibility</a><a href="privacy.html" style="display:inline;margin-left:12px">Privacy</a><a href="sitemap.html" style="display:inline;margin-left:12px">Sitemap</a><a href="terms.html" style="display:inline;margin-left:12px">Terms of use</a><a href="purchasing-terms.html" style="display:inline;margin-left:12px">Purchasing terms</a><a href="advertising.html" style="display:inline;margin-left:12px">Advertising &amp; sponsorship</a></div><div>GADX is not currently accredited under ISO/IEC 17024. Names of other organisations belong to their owners.</div></div></div></footer>
-<div class="modal" id="modal"><div class="mbox"><button class="x" onclick="closeM()">×</button><div id="mcontent"></div></div></div>`}
+const f=(t,l)=>`<div><h5>${t}</h5>${l.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join("")}</div>`;
+return `<footer><div class="wrap"><div class="fcols4">
+${f("Quick links",[["Maintain & renew","maintain-renew.html"],["Report CPD hours","maintain-renew.html"],["Online courses","online-courses.html"],["Body of Knowledge","dtxbok.html"],["Webinars","webinars.html"],["Events","events.html"],["Store","store.html"]])}
+${f("Certifications",[["Digital Transformation Professional","cert.html?code=GX-DTP"],["Business Analysis Professional","cert.html?code=GX-BAP"],["Project Management Foundation","cert.html?code=GX-PMF"],["Compare certifications","certifications.html"],["Check a certification","verify.html"],["Report exam misconduct","exam-policies.html"]])}
+${f("Membership",[["Become a member","membership.html"],["Local chapters","chapters.html"],["Membership FAQs","membership-faq.html"]])}
+${f("Community",[["Latest from the community","community.html"],["Discussions","community.html"],["Templates","community.html"],["Blogs","blog.html"],["Volunteering","volunteer.html"]])}
+${f("Partner with GADX",[["Enterprise & commercial partners","commercial-partners.html"],["Training partners","partners.html"],["Academic institutions","academic-institutions.html"]])}
+${f("Organization",[["Our mission & vision","mission.html"],["Our purpose","purpose.html"],["Our leadership","leadership.html"],["The GADX blog","blog.html"],["What is digital transformation?","what-is-digital-transformation.html"],["Press & media","press.html"],["Careers","careers-gadx.html"]])}
+${f("Support",[["Contact us","contact.html"],["Store help","store-help.html"],["Certification FAQs","certification-faqs.html"]])}
+</div>
+<div class="fbrand"><a class="logo" href="index.html">${LOGO}</a><div style="font-size:14px">&copy; <span id="yr"></span> GADX. All rights reserved. <a href="accessibility.html" style="display:inline;margin-left:14px">Accessibility</a><a href="privacy.html" style="display:inline;margin-left:14px">Privacy</a><a href="sitemap.html" style="display:inline;margin-left:14px">Sitemap</a><a href="terms.html" style="display:inline;margin-left:14px">Terms of use</a><a href="purchasing-terms.html" style="display:inline;margin-left:14px">Purchasing terms</a></div></div>
+<div class="also"><b>Also of interest: </b><a href="certifications.html">All GADX certifications</a><a href="cert.html?code=GX-DTF">Digital Transformation Foundation</a><a href="career-navigator.html">Career Navigator</a><a href="what-is-digital-transformation.html">What is digital transformation?</a></div>
+<p style="font-size:12.5px;margin:18px 0 0;color:#9a90bd">GADX is a new certification body and is not currently accredited under ISO/IEC 17024. Pricing and some pages are drafts for review before launch.</p></div>
+<div class="modal" id="modal"><div class="mbox"><button class="x" onclick="closeM()">×</button><div id="mcontent"></div></div></div></footer>`}
 function mount(active){document.body.insertAdjacentHTML("afterbegin",header(active));document.body.insertAdjacentHTML("beforeend",footer());document.getElementById("yr").textContent=new Date().getFullYear();
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id=="modal")closeM()})}
 function closeM(){document.getElementById("modal").classList.remove("on")}
 function openCert(code){location.href="cert.html?code="+code}
 function exp(c){return c.level==="Foundation"?"No experience required":c.level==="Professional"?"2+ years of experience":c.level==="Leader"?"5+ years of experience":"3+ years of experience"}
 const DESC={Foundation:"Build the core concepts and vocabulary every practitioner needs.",Professional:"Prove you can apply proven practice on real transformation work.",Leader:"Show you can set direction, govern and lead at scale.",Specialist:"Validate focused, hands-on expertise in a specific domain."};
+
+const TBC="To be confirmed";
+function fmt(c){const p=(c.format||"").split(", ");return p.length>=4?p:[TBC,TBC,"online proctored",TBC]}
+function money(c){return c.fee?"$"+c.fee:TBC}
+function hrs(c){return c.hours?c.hours+" hrs":TBC}
+function blurb(c){const s=(typeof COURSE!=="undefined"&&COURSE[c.code]||{}).s||DESC[c.level];let f=s.split(". ")[0];return f.length>150?f.slice(0,147)+"…":f.replace(/\.$/,"")+"."}
